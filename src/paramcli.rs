@@ -62,7 +62,7 @@ impl Paramcli {
                     println!("syntaxe error near -c");
                     help(&name);
                 }
-                let r: usize = match v.get(0).unwrap().parse() {
+                let r: usize = match v.first().unwrap().parse() {
                     Err(e) => {
                         println!("erreur {}", e);
                         println!("syntaxe error near -c");
@@ -133,7 +133,7 @@ impl Paramcli {
         if !fic.is_empty() {
             //check if file exists
             if File::open(&fic).is_err() {
-                println!("Error file {} doesn't exists or unereadable", &fic);
+                println!("Error file {} doesn't exists or unereadable", fic);
                 help(&name);
             };
         }
